@@ -1,0 +1,74 @@
+version: "1.0"
+purpose: "Metadata and full-text extraction schema for the BPR/VDF systematic review."
+
+required_fields:
+  - review_record_id
+  - title
+  - year
+  - venue
+  - source_databases
+  - suggested_screening_label
+  - core_tier
+  - function_family
+  - method_contribution
+  - function_form_signal
+  - calibration_logic
+  - road_environment
+  - data_source_type
+  - explanatory_factors
+  - evaluation_focus
+  - evaluation_metrics
+  - transferability_signal
+  - uncertainty_signal
+  - interpretability_signal
+  - current_status_signal
+  - evidence_layer
+  - evidence_confidence
+
+function_family:
+  - original_bpr_or_bpr_based
+  - modified_bpr
+  - conical_vdf
+  - hcm_capacity_based_vdf
+  - speed_flow_function
+  - signal_intersection_delay_function
+  - stochastic_capacity_reliability_function
+  - hybrid_ml_vdf
+  - link_performance_function
+  - unclear_vdf_related
+
+method_contribution:
+  - new_function_form
+  - modified_parameters
+  - calibration_reestimation
+  - validation_or_comparison
+  - environment_specific_adaptation
+  - transferability_assessment
+  - application_only_or_unclear
+
+road_environment:
+  - freeway_motorway
+  - highway_corridor
+  - urban_arterial
+  - signalised_network
+  - urban_network
+  - mixed_road_network
+  - road_environment_unspecified
+
+data_source_type:
+  - field_counts_or_speed
+  - loop_detector
+  - floating_car_gps_probe
+  - bluetooth_wifi_reid
+  - survey_or_aggregate
+  - simulation_synthetic
+  - connected_vehicle
+  - data_driven_multisource
+  - data_source_unspecified
+
+evidence_confidence:
+  - metadata_high
+  - metadata_medium
+  - metadata_low
+  - full_text_required
+  - full_text_validated

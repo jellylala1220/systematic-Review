@@ -1,0 +1,28 @@
+version: "2.0"
+manual_exports_dir: "data/manual_exports"
+query_list: "Query List.csv"
+databases:
+  Engineering Village:
+    canonical_database: "Engineering Village / Compendex"
+    file_template: "Compendex_{query_no}.csv"
+    query_numbers: ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"]
+  TRID:
+    canonical_database: "TRID"
+    file_template: "TRID {query_no}.csv"
+    query_numbers: ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"]
+  Scopus:
+    canonical_database: "Scopus"
+    file_template: "Scopus {query_no}.csv"
+    query_numbers: ["Q1", "Q2", "Q3"]
+  WoS:
+    canonical_database: "Web of Science"
+    file_template: "WoS {query_no}.xls"
+    query_numbers: ["Q1", "Q2", "Q3"]
+  IEEE Xplore:
+    canonical_database: "IEEE Xplore"
+    file_template: "IEEE {query_no}.csv"
+    query_numbers: ["Q1", "Q2"]
+
+previous_broad_review_sources:
+  broad_deduplicated: "../travel_time_review_slr/data/processed/deduplicated_records_final.csv"
+  exploratory_bpr_candidates: "data/processed/bpr_vdf_deduplicated_records.csv"

@@ -1,0 +1,13 @@
+pandas
+numpy
+pyyaml
+rapidfuzz
+bibtexparser
+rispy
+openpyxl
+matplotlib
+python-docx
+tqdm
+xlrd
+requests
+pypdf

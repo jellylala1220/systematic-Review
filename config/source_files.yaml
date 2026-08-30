@@ -1,0 +1,25 @@
+version: "1.0"
+raw_exports_dir: "data/raw_exports"
+databases:
+  Scopus:
+    - scopus_q1_export.csv
+    - scopus_q2_export.csv
+    - scopus_q3_export.csv
+    - scopus_q4_export.csv
+  Web of Science:
+    - wos_q1_general_1_1000.xlsx
+    - wos_q1_general_1001_1677.xlsx
+    - wos_q2_route_eta.xlsx
+    - wos_q3_reliability_uncertainty_1_1000.xlsx
+    - wos_q3_reliability_uncertainty_1001_1782.xlsx
+    - wos_q4_planning_vdf.xlsx
+  TRID:
+    - trid_q1_general.csv
+    - trid_q2_route_eta.csv
+    - trid_q3_reliability_uncertainty.csv
+    - trid_q4_planning_vdf.csv
+  IEEE Xplore:
+    - ieee_q1_general.csv
+    - ieee_q2_route_eta.csv
+    - ieee_q3_graph_deep.csv
+    - ieee_q4_reliability_uncertainty.csv

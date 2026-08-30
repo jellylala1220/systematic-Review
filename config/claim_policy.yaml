@@ -1,0 +1,41 @@
+version: "1.0"
+purpose: "Allowed and forbidden claims for the BPR/VDF systematic review."
+
+global_rules:
+  language: "British English"
+  target_journal: "Transport Reviews"
+  traceability_required: true
+  no_fabricated_counts: true
+  no_fabricated_citations: true
+  generated_screening_is_advisory: true
+
+allowed_claim_sources:
+  candidate_counts:
+    - outputs/logs/prisma_candidate_counts.md
+    - outputs/tables/table5_prisma_candidate_counts.csv
+  source_manifest:
+    - outputs/logs/source_manifest.csv
+    - outputs/logs/source_manifest.md
+  screening:
+    - data/processed/screening_worklist.csv
+    - outputs/tables/table4_screening_reason_counts.csv
+  extraction:
+    - data/extracted/method_evolution_matrix_metadata.csv
+    - outputs/tables/table2_method_family_candidate_map.csv
+    - outputs/tables/table3_data_road_environment_candidate_map.csv
+
+required_qualifiers:
+  - condition: "Claim is based on automated screening labels"
+    qualifier: "Describe as candidate, preliminary, or suggested until human decisions are recorded."
+  - condition: "Claim is based on metadata extraction"
+    qualifier: "State that this is metadata-level evidence and may require full-text verification."
+  - condition: "Claim discusses current BPR/VDF status"
+    qualifier: "Trace to the extraction matrix and avoid overclaiming field-wide prevalence before final screening."
+
+forbidden_claims:
+  - "All candidate records are final included studies."
+  - "All records have been full-text screened."
+  - "A method is dominant or superior without evidence from the validated extraction matrix."
+  - "Application-only use of BPR/VDF is a methodological contribution."
+  - "BRP typo hits are BPR records without manual verification."
+  - "Review papers, manuals, or historical reports are core method studies."

@@ -1,0 +1,56 @@
+version: "1.0"
+purpose: "Seed recall and method-family saturation audit for BPR/VDF PRISMA v2."
+seeds:
+  - seed_id: seed_original_bpr
+    title_keywords: ["bureau", "public", "roads"]
+    method_family: original_static_bpr
+    notes: "BPR origin or Bureau of Public Roads function lineage."
+  - seed_id: seed_conical
+    title_keywords: ["conical", "volume", "delay"]
+    method_family: conical_akcelik_davidson_alternative_vdf
+    notes: "Conical volume-delay function family."
+  - seed_id: seed_akcelik
+    title_keywords: ["akcelik"]
+    method_family: conical_akcelik_davidson_alternative_vdf
+    notes: "Akcelik-style delay/VDF formulation."
+  - seed_id: seed_davidson
+    title_keywords: ["davidson", "delay"]
+    method_family: conical_akcelik_davidson_alternative_vdf
+    notes: "Davidson delay function family."
+  - seed_id: seed_spiess
+    title_keywords: ["spiess", "volume", "delay"]
+    method_family: conical_akcelik_davidson_alternative_vdf
+    notes: "Spiess alternative VDF lineage."
+  - seed_id: seed_hgv_adjustment
+    title_keywords: ["heavy", "truck", "volume", "delay"]
+    method_family: hgv_truck_multiclass_adjustment
+    notes: "Truck/HGV adjustment evidence, e.g. Yun et al.-type studies."
+  - seed_id: seed_fd_density
+    title_keywords: ["fundamental", "diagram", "volume", "delay"]
+    method_family: fd_density_based_vdf
+    notes: "FD/density-based VDF, e.g. Kucharski & Drabicki and Pan et al.-type studies."
+  - seed_id: seed_parameter_uncertainty
+    title_keywords: ["uncertainty", "speed", "flow", "parameters"]
+    method_family: parameter_uncertainty
+    notes: "Parameter uncertainty evidence, e.g. Manzo et al.-type studies."
+  - seed_id: seed_stochastic_capacity
+    title_keywords: ["stochastic", "capacity"]
+    method_family: stochastic_capacity_reliability
+    notes: "Stochastic capacity/reliability evidence, e.g. Neuhold & Fellendorf-type studies."
+  - seed_id: seed_modified_fd_pan
+    title_keywords: ["modified", "volume", "delay", "fundamental", "diagram"]
+    method_family: fd_density_based_vdf
+    notes: "Modified FD-based VDF calibration framework."
+
+method_families:
+  - original_static_bpr
+  - calibrated_bpr
+  - conical_akcelik_davidson_alternative_vdf
+  - road_class_facility_specific_calibration
+  - interrupted_vs_uninterrupted_flow
+  - hgv_truck_multiclass_adjustment
+  - stochastic_capacity_reliability
+  - parameter_uncertainty
+  - fd_density_based_vdf
+  - dynamic_adaptive_bpr
+  - road_impedance_link_performance_function

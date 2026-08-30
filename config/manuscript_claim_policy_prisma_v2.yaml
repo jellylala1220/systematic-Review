@@ -1,0 +1,67 @@
+version: "2.0"
+purpose: "Allowed manuscript-stage claims for the BPR/VDF PRISMA v2 review."
+
+manuscript_constraints:
+  target_journal: "Transport Reviews"
+  language: "British English"
+  main_text_word_target: "7200-7800"
+  main_text_word_maximum: 8000
+  main_figures_and_tables_maximum: 6
+
+primary_synthesis:
+  evidence_layer: "include_core_A_original_method"
+  definition: "New or substantively modified assignment-compatible BPR/VDF/link performance/road impedance model."
+  support_layers:
+    - "include_core_B_method_evidence"
+    - "structured_secondary"
+    - "contextual_background"
+
+allowed_claim_sources:
+  main_search_and_retrieval_counts:
+    - "outputs/tables/prisma_v2/prisma_report_retrieval_counts_prisma_v2.csv"
+    - "outputs/tables/prisma_v2/prisma_manuscript_stage_counts_prisma_v2.csv"
+    - "outputs/tables/prisma_v2/prisma_full_text_final_counts_after_lead_confirmation_prisma_v2.csv"
+    - "outputs/tables/prisma_v2/figure1_prisma_flow_counts_lead_confirmed_prisma_v2.csv"
+  full_text_decisions:
+    - "data/extracted/prisma_v2/human_full_text_assessment_register_226_prisma_v2.csv"
+    - "data/extracted/prisma_v2/merged_full_text_assessment_register_prisma_v2.csv"
+    - "data/extracted/prisma_v2/merged_full_text_assessment_register_lead_confirmed_prisma_v2.csv"
+  core_method_claims:
+    - "data/extracted/prisma_v2/validated_core_A_extraction_matrix_prisma_v2.csv"
+    - "data/extracted/prisma_v2/lead_reviewer_final_evidence_confirmation_master_prisma_v2.csv"
+    - "data/extracted/prisma_v2/validated_core_A_extraction_matrix_lead_confirmed_prisma_v2.csv"
+  supporting_claims:
+    - "data/extracted/prisma_v2/supporting_evidence_register_core_B_secondary_contextual_prisma_v2.csv"
+    - "data/extracted/prisma_v2/supporting_evidence_register_lead_confirmed_core_B_secondary_contextual_prisma_v2.csv"
+  validation:
+    - "outputs/logs/prisma_v2/full_text_and_prisma_reconciliation_validation_prisma_v2.md"
+    - "outputs/logs/prisma_v2/lead_reviewer_final_evidence_confirmation_master_validation_prisma_v2.md"
+    - "outputs/logs/prisma_v2/lead_reviewer_high_risk_overlap_and_scope_audit_prisma_v2.csv"
+    - "outputs/logs/prisma_v2/final_core_A_and_prisma_after_lead_confirmation_validation_prisma_v2.md"
+    - "outputs/logs/prisma_v2/postconfirmation_manuscript_outputs_validation_prisma_v2.md"
+
+final_output_gate:
+  confirmation_master: "data/extracted/prisma_v2/lead_reviewer_final_evidence_confirmation_master_completed_prisma_v2.csv"
+  gate_script: "scripts/41_gate_final_core_A_and_prisma_after_lead_confirmation_prisma_v2.py"
+  required_before_final_counts: "All 100 confirmation tasks must have a lead-reviewer evidence-layer decision and any required Core A evidence fields."
+  confirmed_output_status: "READY and emitted on 2026-05-26 for authorised final manuscript drafting."
+  prohibited_before_gate_passes:
+    - "A final Core A included-studies count."
+    - "A final full-text PRISMA included-studies box."
+    - "Structural-family results described as confirmed review findings."
+
+required_qualifiers:
+  - condition: "Current local Markdown corpus is referenced."
+    qualifier: "Describe it as the locally archived full-text extraction subset until final eligibility is complete."
+  - condition: "A Core A number is reported before evidence fields and pending records are resolved."
+    qualifier: "Describe it as a current protocol-reconciled working set, not final included studies."
+  - condition: "AI-generated extraction or drafting assistance is used."
+    qualifier: "Disclose AI assistance and state that the lead reviewer confirms final eligibility and interpretation."
+
+forbidden_claims:
+  - "The 92 locally archived Markdown reports are automatically final Core A studies."
+  - "The record-screening stage is a meta-analysis."
+  - "AI-assisted prioritisation was performed manually by the lead reviewer."
+  - "A non-English report is included in the English-only primary synthesis without protocol amendment."
+  - "Confirmed duplicate report copies are counted as independent studies."
+  - "A model family is dominant or superior without traceable full-text extraction evidence."
